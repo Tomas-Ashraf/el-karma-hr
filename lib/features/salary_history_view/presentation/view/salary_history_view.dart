@@ -5,6 +5,7 @@ import 'package:el_karma_ph/core/utils/app_theme/app_theme.dart';
 import 'package:el_karma_ph/core/utils/money_format.dart';
 import 'package:el_karma_ph/core/utils/styles.dart';
 import 'package:el_karma_ph/core/utils/time_format.dart';
+import 'package:el_karma_ph/features/count_salary_view/models/salary_breakdown.dart';
 import 'package:el_karma_ph/features/salary_history_view/manager/cubit/salary_history_cubit.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_sheet.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/saved_salary_sheet.dart';
@@ -248,6 +249,31 @@ class _HistoryCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: AdjustmentCard(item: a, reasonLines: 6),
+                ),
+            ],
+            if (item.excusedNotes.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  context.tr('salary.excused_title'),
+                  style: Styles.textStyle16.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final n in item.excusedNotes)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    excusedNoteText(
+                      AppLocalizations.of(context),
+                      n,
+                      (d) => formatMediumDate(context, d),
+                    ),
+                    style: const TextStyle(fontSize: 13, height: 1.4),
+                  ),
                 ),
             ],
           ],

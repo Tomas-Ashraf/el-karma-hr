@@ -2,11 +2,12 @@ import 'package:el_karma_ph/constants.dart';
 import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
 import 'package:el_karma_ph/core/utils/money_format.dart';
 import 'package:el_karma_ph/core/utils/time_format.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/attendance_exception_models.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_sheet.dart';
 
 enum SalaryRowTone { base, add, subtract }
 
-/// القيمة اللي الصف ده بيمثلها (بتتعدل لما صاحب الصيدلية يدوس Edit).
 enum SalaryField {
   baseSalary,
   absentDays,
@@ -32,8 +33,6 @@ class SalaryBreakdownRow {
   final SalaryRowTone tone;
 }
 
-/// [includeEmpty] = true بيعرض كل الصفوف حتى لو قيمتها صفر (للشاشة، علشان
-/// أي قيمة تتعدل). الـ PDF بيسيبها false فمبيعرضش الصفوف الفاضية.
 List<SalaryBreakdownRow> buildBreakdown(
   AppLocalizations l10n,
   SalarySheet sheet, {
@@ -81,7 +80,6 @@ List<SalaryBreakdownRow> buildBreakdown(
     SalaryBreakdownRow(
       field: SalaryField.lateDeduction,
       title: l10n.translate('salary.line_late'),
-      // لو القيمة اتعدلت يدويًا مبنعرضش التفصيل عشان ميبقاش مضلل
       detail: lateMatchesMinutes && sheet.lateMinutes > 0
           ? l10n.translate(
               'salary.line_late_detail',
@@ -143,4 +141,27 @@ String signedAmount(AppLocalizations l10n, SalaryBreakdownRow row) {
     case SalaryRowTone.subtract:
       return '-$text';
   }
+}
+
+String excusedNoteText(
+  AppLocalizations l10n,
+  ExcusedNote n,
+  String Function(DateTime) formatDate,
+) {
+  final reason = n.reason.isEmpty ? '—' : n.reason;
+  if (n.type == ExceptionType.dayOff) {
+    return l10n.translate(
+      'salary.excused_off',
+      args: {'date': formatDate(n.date), 'reason': reason},
+    );
+  }
+  return l10n.translate(
+    'salary.excused_late',
+    args: {
+      'date': formatDate(n.date),
+      'late': formatMinutes(l10n, n.lateMinutes),
+      'excused': formatMinutes(l10n, n.excusedMinutes),
+      'reason': reason,
+    },
+  );
 }

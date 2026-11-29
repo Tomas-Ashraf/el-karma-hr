@@ -9,19 +9,19 @@ import 'package:flutter/material.dart';
 extension ExceptionTypeUi on ExceptionType {
   String get labelKey => switch (this) {
     ExceptionType.lateArrival => 'exceptions.late_arrival',
-    ExceptionType.earlyLeave => 'exceptions.early_leave',
+
     ExceptionType.dayOff => 'exceptions.day_off',
   };
 
   IconData get icon => switch (this) {
     ExceptionType.lateArrival => Icons.login_rounded,
-    ExceptionType.earlyLeave => Icons.logout_rounded,
+
     ExceptionType.dayOff => Icons.beach_access_outlined,
   };
 
   Color get color => switch (this) {
     ExceptionType.lateArrival => warning,
-    ExceptionType.earlyLeave => kDeductionColor,
+
     ExceptionType.dayOff => kPrimaryBlue,
   };
 }
@@ -43,15 +43,15 @@ class ExceptionCard extends StatelessWidget {
     final colors = context.colors;
     final isDark = context.isDark;
     final color = item.type.color;
-    final time = item.time;
+    final minutes = item.minutes;
     final reason = item.reason.trim();
 
     String? timeText;
-    if (time != null) {
-      final key = item.type == ExceptionType.lateArrival
-          ? 'exceptions.arrive_at'
-          : 'exceptions.leave_at';
-      timeText = context.tr(key, args: {'time': time.format(context)});
+    if (minutes != null) {
+      timeText = context.tr(
+        'exceptions.late_excused',
+        args: {'time': formatDuration(context, minutes)},
+      );
     }
 
     return Container(

@@ -7,6 +7,7 @@ import 'package:el_karma_ph/features/attendance_exception_view/models/attendance
 import 'package:el_karma_ph/features/attendance_exception_view/presentation/widgets/exception_card.dart';
 import 'package:el_karma_ph/features/attendance_exception_view/presentation/widgets/exception_day_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 Future<AttendanceException?> showExceptionEditorDialog(
   BuildContext context, {
@@ -42,15 +43,27 @@ class _ExceptionEditorDialogState extends State<_ExceptionEditorDialog> {
 
   late ExceptionType _type = widget.initial?.type ?? ExceptionType.lateArrival;
   late DateTime? _date = widget.initial?.date ?? _today;
-  late TimeOfDay? _time = widget.initial?.time;
+  late final _minutes = TextEditingController(
+    text: widget.initial?.minutes?.toString() ?? '',
+  );
   late final _reason = TextEditingController(text: widget.initial?.reason);
 
   bool get _isDayOff => _type == ExceptionType.dayOff;
 
   @override
   void dispose() {
+    _minutes.dispose();
     _reason.dispose();
     super.dispose();
+  }
+
+  String? _validateMinutes(String? v) {
+    final text = v?.trim() ?? '';
+    if (text.isEmpty) return context.tr('common.required');
+    final n = int.tryParse(text);
+    if (n == null || n <= 0) return context.tr('settings.invalid_number');
+    if (n > 1440) return context.tr('settings.max_minutes');
+    return null;
   }
 
   void _submit() {
@@ -62,7 +75,7 @@ class _ExceptionEditorDialogState extends State<_ExceptionEditorDialog> {
         employeeId: widget.employeeId,
         type: _type,
         date: _date!,
-        time: _isDayOff ? null : _time,
+        minutes: _isDayOff ? null : int.parse(_minutes.text.trim()),
         reason: _reason.text.trim(),
       ),
     );
@@ -70,10 +83,7 @@ class _ExceptionEditorDialogState extends State<_ExceptionEditorDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final timeLabelKey = _type == ExceptionType.lateArrival
-        ? 'exceptions.arrive_time'
-        : 'exceptions.leave_time';
-
+    const minutesLabelKey = 'exceptions.late_minutes';
     return AlertDialog(
       backgroundColor: context.colors.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -137,14 +147,17 @@ class _ExceptionEditorDialogState extends State<_ExceptionEditorDialog> {
                 ),
                 if (!_isDayOff) ...[
                   const SizedBox(height: 16),
-                  TimePickerFormField(
-                    key: ValueKey(_type),
-                    label: context.tr(timeLabelKey),
-                    placeholder: context.tr('add_employee.select_time'),
-                    initialValue: _time,
-                    onChanged: (t) => _time = t,
-                    validator: (t) =>
-                        t == null ? context.tr('common.required') : null,
+                  LabeledTextField(
+                    label: context.tr(minutesLabelKey),
+                    controller: _minutes,
+                    validator: _validateMinutes,
+                    suffixText: context.tr('common.min'),
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(4),
+                    ],
+                    textInputAction: TextInputAction.next,
                   ),
                 ],
                 const SizedBox(height: 16),

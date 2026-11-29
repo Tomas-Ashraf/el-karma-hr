@@ -5,6 +5,7 @@ import 'package:el_karma_ph/core/utils/employee_jobs.dart';
 import 'package:el_karma_ph/core/utils/styles.dart';
 import 'package:el_karma_ph/core/utils/time_format.dart';
 import 'package:el_karma_ph/core/widgets/button_widget.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/attendance_exception_models.dart';
 import 'package:el_karma_ph/features/count_salary_view/manager/cubit/salary_sheet_cubit.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_breakdown.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_sheet.dart';
@@ -18,6 +19,7 @@ import 'package:el_karma_ph/features/record_details_view/presentation/pdf/pdf_ex
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 
 class SalarySheetViewBody extends StatelessWidget {
   const SalarySheetViewBody({super.key});
@@ -171,6 +173,18 @@ class SalarySheetViewBody extends StatelessWidget {
                                   reasonLines: 6,
                                 ),
                               ),
+                          if (sheet.excusedNotes.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            SectionTitleWidget(
+                              context.tr('salary.excused_title'),
+                            ),
+                            const SizedBox(height: 12),
+                            for (final n in sheet.excusedNotes)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: _ExcusedCard(note: n),
+                              ),
+                          ],
                           const SizedBox(height: 8),
                           PaymentSection(sheet: sheet),
                           const SizedBox(height: 12),
@@ -640,6 +654,49 @@ class _BreakdownRowTile extends StatelessWidget {
             )
           else
             const SizedBox(width: 12),
+        ],
+      ),
+    );
+  }
+}
+
+class _ExcusedCard extends StatelessWidget {
+  const _ExcusedCard({required this.note});
+
+  final ExcusedNote note;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final isOff = note.type == ExceptionType.dayOff;
+    final color = isOff ? kPrimaryBlue : warning;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: cardDecoration(context),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color.withAlpha(31),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              isOff ? Icons.beach_access_outlined : Icons.verified_outlined,
+              size: 20,
+              color: color,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              excusedNoteText(l10n, note, (d) => formatMediumDate(context, d)),
+              style: const TextStyle(fontSize: 13.5, height: 1.4),
+            ),
+          ),
         ],
       ),
     );

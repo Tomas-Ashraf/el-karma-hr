@@ -2,6 +2,7 @@ import 'package:el_karma_ph/constants.dart';
 import 'package:el_karma_ph/features/employees_view/models/employee_model.dart';
 import 'package:el_karma_ph/features/notes_records_view/models/notes_models.dart';
 import 'package:el_karma_ph/features/records_view/models/record_preview_models.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 
 double roundMoney(double value) => (value * 100).roundToDouble() / 100;
 
@@ -34,6 +35,7 @@ class SalarySheet {
     this.deductionOverride,
     this.status = SalaryStatus.notCalculated,
     this.editedFields = const {},
+    this.excusedNotes = const [],
   });
 
   final EmployeeModel employee;
@@ -56,6 +58,7 @@ class SalarySheet {
   final double? bonusOverride;
   final double? deductionOverride;
   final SalaryStatus status;
+  final List<ExcusedNote> excusedNotes;
 
   double get dailyRate => baseSalary / kSalaryMonthDays;
 
@@ -93,6 +96,7 @@ class SalarySheet {
     double? deductionOverride,
     SalaryStatus? status,
     Set<String>? editedFields,
+    List<ExcusedNote>? excusedNotes,
   }) {
     return SalarySheet(
       employee: employee,
@@ -111,6 +115,7 @@ class SalarySheet {
       deductionOverride: deductionOverride ?? this.deductionOverride,
       status: status ?? this.status,
       editedFields: editedFields ?? this.editedFields,
+      excusedNotes: excusedNotes ?? this.excusedNotes,
     );
   }
 }

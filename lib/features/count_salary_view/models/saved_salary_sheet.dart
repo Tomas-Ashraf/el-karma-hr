@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_sheet.dart';
 import 'package:el_karma_ph/features/notes_records_view/models/notes_models.dart';
 
@@ -23,6 +24,7 @@ class SavedSalarySheet {
     required this.net,
     required this.adjustments,
     this.paidAt,
+    required this.excusedNotes,
   });
 
   final String id;
@@ -44,6 +46,7 @@ class SavedSalarySheet {
   final double net;
   final List<EmployeeAdjustment> adjustments;
   final DateTime? paidAt;
+  final List<ExcusedNote> excusedNotes;
 
   factory SavedSalarySheet.fromDocument(String id, Map<String, dynamic> d) {
     double n(String k) => (d[k] as num?)?.toDouble() ?? 0;
@@ -73,6 +76,10 @@ class SavedSalarySheet {
             EmployeeAdjustment.fromDocument('', Map<String, dynamic>.from(a)),
       ],
       paidAt: date(d['paid_at']),
+      excusedNotes: [
+        for (final n in (d['excused_notes'] as List?) ?? const [])
+          if (n is Map) ExcusedNote.fromMap(Map<String, dynamic>.from(n)),
+      ],
     );
   }
 }
