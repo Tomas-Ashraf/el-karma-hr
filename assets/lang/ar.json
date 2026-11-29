@@ -369,5 +369,16 @@
         "salary.status_paid": "تم الدفع",
         "salary.excused_title": "مسموح به (بدون خصم)",
         "salary.excused_late": "يوم {date} اتأخرت {late} وعملنا سماح بـ {excused}. السبب: {reason}",
-        "salary.excused_off": "يوم {date} كنت غايب وعملنا سماح لليوم ده. السبب: {reason}"
+        "salary.excused_off": "يوم {date} كنت غايب وعملنا سماح لليوم ده. السبب: {reason}",
+        "drawer.about": "عن التطبيق",
+        "about.title": "عن التطبيق",
+        "about.tagline": "إدارة ذكية للموارد البشرية لصيدليتك",
+        "about.version": "الإصدار {v}",
+        "about.description": "الكرمة HR يساعد الصيدلية على إدارة الموظفين ومتابعة الحضور من جهاز البصمة وحساب المرتبات ومتابعة طلبات التوصيل وكتابة الملاحظات، كل ذلك في مكان واحد.",
+        "about.features_title": "ماذا يقدم التطبيق",
+        "about.developers_title": "تطوير",
+        "about.developers_subtitle": "تم تصميم وبرمجة هذا التطبيق بواسطة",
+        "about.made_for": "صُنع بحب ❤️ لصيدلية الكرمة",
+        "about.rights": "© {year} جميع الحقوق محفوظة",
+        "about.open_failed": "تعذّر فتح الرابط."
     }

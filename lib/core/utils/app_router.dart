@@ -25,6 +25,7 @@ import 'package:el_karma_ph/features/records_view/presentation/view/records_view
 import 'package:el_karma_ph/features/reset_email_sent_view/presentation/view/reset_email_sent_view.dart';
 import 'package:el_karma_ph/features/reset_pass_view/presentation/view/reset_pass_view.dart';
 import 'package:el_karma_ph/features/salary_history_view/presentation/view/salary_history_view.dart';
+import 'package:el_karma_ph/features/settings_view/presentation/view/about_view.dart';
 import 'package:el_karma_ph/features/settings_view/presentation/view/settings_view.dart';
 import 'package:el_karma_ph/features/splash_view/presentation/views/splash_view.dart';
 import 'package:go_router/go_router.dart';
@@ -52,6 +53,7 @@ abstract class AppRouter {
   static const kSalarySheetView = '/salarySheetView';
   static const kAttendanceExceptionView = '/attendanceExceptionView';
   static const kSalaryHistoryView = '/salaryHistoryView';
+  static const kAboutView = '/aboutView';
 
   static final router = GoRouter(
     routes: <RouteBase>[
@@ -184,6 +186,11 @@ abstract class AppRouter {
         path: kAttendanceExceptionView,
         name: kAttendanceExceptionView,
         builder: (context, state) => const AttendanceExceptionView(),
+      ),
+      GoRoute(
+        path: kAboutView,
+        name: kAboutView,
+        builder: (context, state) => const AboutView(),
       ),
     ],
   );
