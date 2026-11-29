@@ -4,6 +4,7 @@ import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
 import 'package:el_karma_ph/core/utils/assets.dart';
 import 'package:el_karma_ph/core/utils/employee_jobs.dart';
 import 'package:el_karma_ph/core/utils/money_format.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_breakdown.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_sheet.dart';
 import 'package:el_karma_ph/features/notes_records_view/models/notes_models.dart';
@@ -404,8 +405,27 @@ class _Report {
               align: _endAlign,
             ),
           ),
+          if (sheet.excusedNotes.isNotEmpty) ...[
+            pw.SizedBox(height: 18),
+            _section(_t('salary.excused_title')),
+            pw.SizedBox(height: 6),
+            for (final (i, n) in sheet.excusedNotes.indexed) _excusedRow(n, i),
+          ],
         ],
       ),
+    );
+  }
+
+  pw.Widget _excusedRow(ExcusedNote n, int index) {
+    final reason = n.reason.trim();
+    final text = reason.isEmpty
+        ? mediumDate(n.date)
+        : '$reason · ${mediumDate(n.date)}';
+
+    return pw.Container(
+      padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: _rowDecoration(index),
+      child: _text(text, size: 10),
     );
   }
 

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:el_karma_ph/constants.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/salary_sheet.dart';
 import 'package:el_karma_ph/features/count_salary_view/models/saved_salary_sheet.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -94,6 +95,7 @@ class SalarySheetsRepo {
             'date': Timestamp.fromDate(a.date),
           },
       ],
+      'excused_notes': [for (final n in s.excusedNotes) n.toMap()],
       'updated_at': FieldValue.serverTimestamp(),
       if (first) 'calculated_at': FieldValue.serverTimestamp(),
       if (paid) ...{
@@ -129,5 +131,11 @@ SalarySheet applySaved(SalarySheet fresh, Map<String, dynamic>? saved) {
     deductionOverride: use('deduction') ? num_('total_deduction') : null,
     status: status,
     editedFields: edited,
+    excusedNotes: paid && saved['excused_notes'] is List
+        ? [
+            for (final n in saved['excused_notes'] as List)
+              if (n is Map) ExcusedNote.fromMap(Map<String, dynamic>.from(n)),
+          ]
+        : null,
   );
 }
