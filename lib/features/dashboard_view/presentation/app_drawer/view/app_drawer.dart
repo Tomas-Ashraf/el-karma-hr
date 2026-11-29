@@ -97,6 +97,11 @@ class _AppDrawerState extends State<AppDrawer> {
           router.goNamed(AppRouter.kLoginView);
         },
       ),
+      DrawerEntry(
+        icon: Icons.info_outline_rounded,
+        label: context.tr('drawer.about'),
+        onTap: () => GoRouter.of(context).pushNamed(AppRouter.kAboutView),
+      ),
     ];
 
     return FutureBuilder<UserModel>(

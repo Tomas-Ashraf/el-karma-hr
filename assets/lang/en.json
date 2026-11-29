@@ -371,5 +371,16 @@
         "salary.paid_at": "Paid on",
         "salary.excused_title": "Excused (no deduction)",
         "salary.excused_late": "On {date} you were late {late}. We excused {excused}. Reason: {reason}",
-        "salary.excused_off": "On {date} you were absent and we excused the day. Reason: {reason}"
+        "salary.excused_off": "On {date} you were absent and we excused the day. Reason: {reason}",
+        "drawer.about": "About",
+        "about.title": "About",
+        "about.tagline": "Smart HR management for your pharmacy",
+        "about.version": "Version {v}",
+        "about.description": "El-Karma HR helps the pharmacy manage its employees, track attendance from the fingerprint device, calculate salaries, follow delivery orders and keep notes, all in one place.",
+        "about.features_title": "What the app does",
+        "about.developers_title": "Developed by",
+        "about.developers_subtitle": "This app was designed and programmed by",
+        "about.made_for": "Made with ❤️ for El-Karma Pharmacy",
+        "about.rights": "© {year} All rights reserved",
+        "about.open_failed": "Couldn't open the link."
     }
