@@ -3,6 +3,7 @@ import 'dart:developer' show log;
 import 'dart:typed_data';
 
 import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
+import 'package:el_karma_ph/core/utils/pdf_locale.dart';
 import 'package:el_karma_ph/core/utils/whatsapp_sender.dart';
 import 'package:el_karma_ph/features/record_details_view/presentation/view/pdf_preview_view.dart';
 import 'package:el_karma_ph/features/record_details_view/presentation/widgets/export_pdf_dialog.dart';
@@ -22,8 +23,7 @@ Future<void> exportPdfFlow(
 }) async {
   final navigator = Navigator.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  final l10n = AppLocalizations.of(context);
-  final ml = MaterialLocalizations.of(context);
+
   final failedText = context.tr('export.failed');
 
   unawaited(
@@ -35,7 +35,9 @@ Future<void> exportPdfFlow(
   );
 
   try {
-    final bytes = await build(l10n, ml);
+    final pdf = await PdfLocale.load();
+    final bytes = await build(pdf.l10n, pdf.ml);
+
     navigator.pop();
     if (!context.mounted) return;
 

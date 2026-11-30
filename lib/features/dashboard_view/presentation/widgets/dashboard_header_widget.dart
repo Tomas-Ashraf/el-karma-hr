@@ -21,7 +21,6 @@ class DashboardHeaderWidget extends StatelessWidget {
             style: Styles.textStyle22B,
           ),
         ),
-        CircleIconButton(icon: Icons.notifications_none_rounded, onTap: () {}),
       ],
     );
   }

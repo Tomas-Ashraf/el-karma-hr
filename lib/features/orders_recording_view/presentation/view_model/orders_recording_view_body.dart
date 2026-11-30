@@ -75,7 +75,6 @@ class _OrdersRecordingViewBodyState extends State<OrdersRecordingViewBody> {
               current.submitStatus == OrderSubmitStatus.failed),
       listener: (context, state) {
         final saved = state.submitStatus == OrderSubmitStatus.saved;
-        // بعد النجاح بنفضي الحقول ونسيب المندوب مختار
         if (saved) _formKey.currentState?.reset();
 
         ScaffoldMessenger.of(context)
@@ -151,7 +150,6 @@ class _OrdersRecordingViewBodyState extends State<OrdersRecordingViewBody> {
                     items: {for (final d in state.deliveryMen) d.id: d.name},
                     validator: (v) =>
                         v == null ? context.tr('common.required') : null,
-                    // setState عشان الـ reset بعد الإضافة يحافظ على الاختيار
                     onChanged: (v) => setState(() => _deliveryId = v),
                   ),
                   gap,
