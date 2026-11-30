@@ -67,7 +67,6 @@ class OrderCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // اسم العميل / رقم الفاتورة فوق
                     Text(
                       order.reference,
                       maxLines: 1,
@@ -78,7 +77,6 @@ class OrderCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 3),
-                    // اسم الدليفري تحته
                     Row(
                       children: [
                         Icon(
@@ -98,7 +96,6 @@ class OrderCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 3),
-                    // وقت إضافة الأوردر
                     Row(
                       children: [
                         Icon(

@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:el_karma_ph/features/settings_view/models/attendance_settings.dart';
 
-/// بيقرا ويكتب إعدادات الحضور في document واحد: settings/attendance
 class AttendanceSettingsRepo {
   AttendanceSettingsRepo({FirebaseFirestore? firestore})
     : _db = firestore ?? FirebaseFirestore.instance;

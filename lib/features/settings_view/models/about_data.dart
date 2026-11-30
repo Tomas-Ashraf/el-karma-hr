@@ -59,7 +59,7 @@ const kDevelopers = <Developer>[
     roleAr: 'Software Engineer||Flutter Developer',
     email: 'daliaahmeddd666@gmail.com',
     linkedin: 'https://www.linkedin.com/in/dalia-ahmed-2a370122b',
-    github: 'https://github.com/dalia-username',
+    // github: 'https://github.com/dalia-username',
     // whatsapp: '01000000000',
   ),
 ];

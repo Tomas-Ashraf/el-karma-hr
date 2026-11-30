@@ -24,7 +24,6 @@ class FinishedOrdersCubit extends Cubit<FinishedOrdersState> {
     await _load(period);
   }
 
-  /// للـ pull-to-refresh: بيعيد تحميل نفس الفترة من غير spinner.
   Future<void> refresh() async {
     final period = state.period;
     if (period == null) return;

@@ -1,14 +1,6 @@
 import 'package:el_karma_ph/constants.dart';
 import 'package:flutter/material.dart';
 
-/// الثيم الفاتح والداكن للتطبيق كله.
-///
-/// الألوان معرّفة هنا مرة واحدة، والشاشات بتاخدها من الثيم:
-///   context.colors.surface           → لون الكروت والـ drawer
-///   context.colors.onSurface         → لون النص الأساسي
-///   context.colors.onSurfaceVariant  → لون النص الثانوي
-///   context.colors.outlineVariant    → لون الحدود والفواصل
-/// ولون خلفية الصفحة بيتحط تلقائي على الـ Scaffold.
 class AppTheme {
   AppTheme._();
 
@@ -66,8 +58,6 @@ extension AppThemeContext on BuildContext {
   ColorScheme get colors => Theme.of(this).colorScheme;
   bool get isDark => Theme.of(this).brightness == Brightness.dark;
 
-  // ── Notes ───────────────────────────────────────────────────────────────
-  /// لون الملاحظة الشخصية حسب الثيم (فاتح / داكن).
   Color noteColor(int index) {
     final palette = isDark ? kNoteColorsDark : kNoteColorsLight;
     return palette[index % palette.length];

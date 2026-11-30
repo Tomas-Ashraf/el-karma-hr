@@ -18,6 +18,7 @@ import 'package:el_karma_ph/features/record_details_view/presentation/widgets/he
 import 'package:el_karma_ph/features/records_view/models/record_preview_models.dart';
 import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
+import 'package:el_karma_ph/core/utils/pdf_locale.dart';
 
 class RecordDetailsViewBody extends StatelessWidget {
   const RecordDetailsViewBody({super.key, required this.record});
@@ -38,8 +39,7 @@ class RecordDetailsViewBody extends StatelessWidget {
   Future<void> _exportPdf(BuildContext context) async {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
-    final ml = MaterialLocalizations.of(context);
+
     final failedText = context.tr('export.failed');
 
     unawaited(
@@ -51,6 +51,10 @@ class RecordDetailsViewBody extends StatelessWidget {
     );
 
     try {
+      final pdfLocale = await PdfLocale.load();
+      final l10n = pdfLocale.l10n;
+      final ml = pdfLocale.ml;
+
       final employee = await _loadEmployee();
       final bytes = await AttendancePdfBuilder.build(
         l10n: l10n,

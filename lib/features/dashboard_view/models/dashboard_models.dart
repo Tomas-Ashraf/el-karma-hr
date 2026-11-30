@@ -16,7 +16,6 @@ class DashboardStats {
   final int onTime;
 }
 
-/// حضور/انصراف موظف في شيفت واحد (واحد منهم على الأقل مش null).
 class ShiftAttendance {
   const ShiftAttendance({
     required this.employee,

@@ -11,8 +11,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
 
-  // static const _recentLimit = 10;
-
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
