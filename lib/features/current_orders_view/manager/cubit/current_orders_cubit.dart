@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer' show log;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -12,34 +13,31 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
       super(const CurrentOrdersState(status: CurrentOrdersStatus.loading));
 
   final CurrentOrdersRepo _repo;
+  StreamSubscription<List<OrderItem>>? _sub;
 
-  Future<void> load({bool silent = false}) async {
-    if (!silent) emit(state.copyWith(status: CurrentOrdersStatus.loading));
-    try {
-      final orders = await _repo.getOrders();
-      if (isClosed) return;
-      emit(state.copyWith(status: CurrentOrdersStatus.success, orders: orders));
-    } on FirebaseException catch (e) {
-      log('Failed to load orders: ${e.code}');
-      if (isClosed) return;
-      emit(
-        state.copyWith(
-          status: CurrentOrdersStatus.failure,
-          message: e.code == 'unavailable'
-              ? 'error.no_internet'
-              : 'orders.load_orders_failed',
-        ),
-      );
-    } catch (e) {
-      log('Unexpected error loading orders: $e');
-      if (isClosed) return;
-      emit(
-        state.copyWith(
-          status: CurrentOrdersStatus.failure,
-          message: 'orders.load_orders_failed',
-        ),
-      );
-    }
+  void start() {
+    _sub?.cancel();
+    emit(state.copyWith(status: CurrentOrdersStatus.loading));
+    _sub = _repo.watchOrders().listen(
+      (orders) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(status: CurrentOrdersStatus.success, orders: orders),
+        );
+      },
+      onError: (Object e) {
+        log('Orders stream error: $e');
+        if (isClosed) return;
+        emit(
+          state.copyWith(
+            status: CurrentOrdersStatus.failure,
+            message: e is FirebaseException && e.code == 'unavailable'
+                ? 'error.no_internet'
+                : 'orders.load_orders_failed',
+          ),
+        );
+      },
+    );
   }
 
   Future<String?> markSuccess(OrderItem order, double returnedAmount) =>
@@ -47,6 +45,24 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
 
   Future<String?> markFailed(OrderItem order, String reason) =>
       _finish(order, success: false, failureReason: reason);
+
+  Future<String?> deleteOrder(OrderItem order) async {
+    _setProcessing(order.id, true);
+    try {
+      await _repo.deleteOrder(order.id);
+      return null;
+    } on FirebaseException catch (e) {
+      log('Failed to delete order: ${e.code}');
+      return e.code == 'unavailable'
+          ? 'error.no_internet'
+          : 'orders.delete_failed';
+    } catch (e) {
+      log('Unexpected error deleting order: $e');
+      return 'orders.delete_failed';
+    } finally {
+      _setProcessing(order.id, false);
+    }
+  }
 
   Future<String?> _finish(
     OrderItem order, {
@@ -62,10 +78,8 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
         returnedAmount: returnedAmount,
         failureReason: failureReason,
       );
-      _remove(order);
       return null;
     } on OrderAlreadyProcessedException {
-      _remove(order);
       return 'orders.already_processed';
     } on FirebaseException catch (e) {
       log('Failed to finish order: ${e.code}');
@@ -87,12 +101,9 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
     emit(state.copyWith(processingIds: ids));
   }
 
-  void _remove(OrderItem order) {
-    if (isClosed) return;
-    emit(
-      state.copyWith(
-        orders: state.orders.where((o) => o.id != order.id).toList(),
-      ),
-    );
+  @override
+  Future<void> close() {
+    _sub?.cancel();
+    return super.close();
   }
 }

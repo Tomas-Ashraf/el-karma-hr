@@ -16,17 +16,6 @@ class CurrentOrdersRepo {
   final FirebaseFirestore _db;
   final FirebaseAuth _auth;
 
-  Future<List<OrderItem>> getOrders() async {
-    final snapshot = await _db
-        .collection(kCurrentOrdersCollection)
-        .orderBy('created_at', descending: true)
-        .get();
-    return [
-      for (final doc in snapshot.docs)
-        OrderItem.fromDocument(doc.id, doc.data()),
-    ];
-  }
-
   Future<void> finishOrder(
     OrderItem order, {
     required bool success,
@@ -65,4 +54,20 @@ class CurrentOrdersRepo {
       tx.delete(currentRef);
     });
   }
+
+  Stream<List<OrderItem>> watchOrders() {
+    return _db
+        .collection(kCurrentOrdersCollection)
+        .orderBy('created_at', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => [
+            for (final doc in snapshot.docs)
+              OrderItem.fromDocument(doc.id, doc.data()),
+          ],
+        );
+  }
+
+  Future<void> deleteOrder(String id) =>
+      _db.collection(kCurrentOrdersCollection).doc(id).delete();
 }

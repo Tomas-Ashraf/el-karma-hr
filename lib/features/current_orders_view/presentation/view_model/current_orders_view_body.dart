@@ -10,6 +10,7 @@ import 'package:el_karma_ph/features/current_orders_view/presentation/widgets/or
 import 'package:el_karma_ph/features/current_orders_view/presentation/widgets/order_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:el_karma_ph/features/employee_details_view/presentation/widgets/edit_dialogs_widget.dart';
 
 class _DeliveryGroup {
   const _DeliveryGroup(this.id, this.name, this.orders);
@@ -105,6 +106,27 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
     _snack(messenger, context.tr(error ?? 'orders.completed'), error == null);
   }
 
+  Future<void> _onDelete(BuildContext context, OrderItem order) async {
+    final cubit = context.read<CurrentOrdersCubit>();
+    final messenger = ScaffoldMessenger.of(context);
+
+    final confirmed = await showConfirmDialog(
+      context,
+      title: context.tr('orders.delete_title'),
+      message: context.tr(
+        'orders.delete_message',
+        args: {'reference': order.reference},
+      ),
+      confirmLabel: context.tr('common.delete'),
+      destructive: true,
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    final error = await cubit.deleteOrder(order);
+    if (!context.mounted) return;
+    _snack(messenger, context.tr(error ?? 'orders.deleted'), error == null);
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
@@ -139,7 +161,7 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
                           const SizedBox(height: 8),
                           TextButton(
                             onPressed: () =>
-                                context.read<CurrentOrdersCubit>().load(),
+                                context.read<CurrentOrdersCubit>().start(),
                             child: Text(context.tr('common.retry')),
                           ),
                         ],
@@ -186,9 +208,8 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
                     const SizedBox(height: 12),
                     Expanded(
                       child: RefreshIndicator(
-                        onRefresh: () => context
-                            .read<CurrentOrdersCubit>()
-                            .load(silent: true),
+                        onRefresh: () async =>
+                            context.read<CurrentOrdersCubit>().start(),
                         child: ListView.separated(
                           physics: const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.only(bottom: 8),
@@ -202,6 +223,7 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
                               busy: state.processingIds.contains(order.id),
                               onSuccess: () => _onSuccess(context, order),
                               onFailed: () => _onFailed(context, order),
+                              onDelete: () => _onDelete(context, order),
                             );
                           },
                         ),

@@ -12,7 +12,7 @@ class CurrentOrdersView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => CurrentOrdersCubit()..load(),
+      create: (_) => CurrentOrdersCubit()..start(),
       child: Scaffold(
         appBar: AppBar(
           centerTitle: false,
