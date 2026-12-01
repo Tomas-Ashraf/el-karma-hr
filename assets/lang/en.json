@@ -297,6 +297,8 @@
         "orders.created_at": "Added",
         "orders.finished_at": "Finished",
         "orders.finished_prompt": "Choose a period to view the finished orders.",
+        "orders.total_with": "Total cash with {name}",
+"orders.total_all": "Total cash with all delivery men",
         "salary.base_salary": "Base salary",
         "salary.net_salary": "Net salary",
         "salary.title": "Salary Calculation",

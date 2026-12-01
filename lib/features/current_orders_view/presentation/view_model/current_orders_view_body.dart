@@ -1,7 +1,9 @@
+import 'package:el_karma_ph/constants.dart';
 import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
 import 'package:el_karma_ph/core/utils/money_format.dart';
 import 'package:el_karma_ph/core/utils/styles.dart';
 import 'package:el_karma_ph/features/current_orders_view/manager/cubit/current_orders_cubit.dart';
+import 'package:el_karma_ph/features/current_orders_view/manager/cubit/current_orders_state.dart';
 import 'package:el_karma_ph/features/current_orders_view/models/order_item.dart';
 import 'package:el_karma_ph/features/current_orders_view/presentation/widgets/empty_state.dart';
 import 'package:el_karma_ph/features/current_orders_view/presentation/widgets/order_card.dart';
@@ -9,8 +11,42 @@ import 'package:el_karma_ph/features/current_orders_view/presentation/widgets/or
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CurrentOrdersViewBody extends StatelessWidget {
+class _DeliveryGroup {
+  const _DeliveryGroup(this.id, this.name, this.orders);
+
+  final String id;
+  final String name;
+  final List<OrderItem> orders;
+
+  double get total => orders.fold(0.0, (sum, o) => sum + o.amount);
+}
+
+List<_DeliveryGroup> _buildGroups(List<OrderItem> orders) {
+  final byKey = <String, List<OrderItem>>{};
+  for (final order in orders) {
+    final key = order.deliveryManId.isNotEmpty
+        ? order.deliveryManId
+        : order.deliveryMan;
+    byKey.putIfAbsent(key, () => []).add(order);
+  }
+
+  final groups = [
+    for (final entry in byKey.entries)
+      _DeliveryGroup(entry.key, entry.value.first.deliveryMan, entry.value),
+  ];
+  groups.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  return groups;
+}
+
+class CurrentOrdersViewBody extends StatefulWidget {
   const CurrentOrdersViewBody({super.key});
+
+  @override
+  State<CurrentOrdersViewBody> createState() => _CurrentOrdersViewBodyState();
+}
+
+class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
+  String? _selectedId;
 
   void _snack(ScaffoldMessengerState m, String text, bool ok) {
     m
@@ -82,19 +118,70 @@ class CurrentOrdersViewBody extends StatelessWidget {
               horizontal: screenSize.width * 0.05,
               vertical: screenSize.height * 0.02,
             ),
-            child: BlocBuilder<CurrentOrdersCubit, dynamic>(
+            child: BlocBuilder<CurrentOrdersCubit, CurrentOrdersState>(
               builder: (context, state) {
-                if (state.orders.isEmpty) return const EmptyState();
+                if (state.orders.isEmpty) {
+                  if (state.status == CurrentOrdersStatus.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (state.status == CurrentOrdersStatus.failure) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            context.tr(
+                              state.message ?? 'orders.load_orders_failed',
+                            ),
+                            style: Styles.textStyle14,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton(
+                            onPressed: () =>
+                                context.read<CurrentOrdersCubit>().load(),
+                            child: Text(context.tr('common.retry')),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return const EmptyState();
+                }
+
+                final groups = _buildGroups(state.orders);
+
+                final selected = _selectedId == null
+                    ? null
+                    : groups.where((g) => g.id == _selectedId).firstOrNull;
+
+                final visible = selected?.orders ?? state.orders;
+                final total =
+                    selected?.total ??
+                    state.orders.fold(0.0, (sum, o) => sum! + o.amount);
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      context.tr(
+                    _DeliveryTabs(
+                      groups: groups,
+                      allCount: state.orders.length,
+                      selectedId: selected?.id,
+                      onSelect: (id) => setState(() => _selectedId = id),
+                    ),
+                    const SizedBox(height: 12),
+                    _TotalCard(
+                      label: selected == null
+                          ? context.tr('orders.total_all')
+                          : context.tr(
+                              'orders.total_with',
+                              args: {'name': selected.name},
+                            ),
+                      amount: formatAmount(context, total!),
+                      count: context.tr(
                         'orders.count',
-                        args: {'count': '${state.orders.length}'},
+                        args: {'count': '${visible.length}'},
                       ),
-                      style: Styles.textStyle14,
                     ),
                     const SizedBox(height: 12),
                     Expanded(
@@ -105,11 +192,11 @@ class CurrentOrdersViewBody extends StatelessWidget {
                         child: ListView.separated(
                           physics: const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.only(bottom: 8),
-                          itemCount: state.orders.length,
+                          itemCount: visible.length,
                           separatorBuilder: (_, _) =>
                               const SizedBox(height: 12),
                           itemBuilder: (context, index) {
-                            final order = state.orders[index];
+                            final order = visible[index];
                             return OrderCard(
                               order: order,
                               busy: state.processingIds.contains(order.id),
@@ -126,6 +213,148 @@ class CurrentOrdersViewBody extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DeliveryTabs extends StatelessWidget {
+  const _DeliveryTabs({
+    required this.groups,
+    required this.allCount,
+    required this.selectedId,
+    required this.onSelect,
+  });
+
+  final List<_DeliveryGroup> groups;
+  final int allCount;
+  final String? selectedId;
+  final ValueChanged<String?> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    Widget tab(String label, bool selected, VoidCallback onTap) {
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: ChoiceChip(
+          label: Text(label),
+          selected: selected,
+          onSelected: (_) => onTap(),
+          selectedColor: kPrimaryBlue.withAlpha(31),
+          showCheckmark: false,
+          labelStyle: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: selected ? kPrimaryBlue : colors.onSurfaceVariant,
+          ),
+          side: BorderSide(
+            color: selected ? kPrimaryBlue : colors.outlineVariant,
+          ),
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          tab(
+            '${context.tr('orders.filter_all')} ($allCount)',
+            selectedId == null,
+            () => onSelect(null),
+          ),
+          for (final g in groups)
+            tab(
+              '${g.name} (${g.orders.length})',
+              selectedId == g.id,
+              () => onSelect(g.id),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TotalCard extends StatelessWidget {
+  const _TotalCard({
+    required this.label,
+    required this.amount,
+    required this.count,
+  });
+
+  final String label;
+  final String amount;
+  final String count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [kPrimaryBlue, kDarkBlue],
+        ),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: kPrimaryBlue.withAlpha(60),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: Colors.white.withAlpha(46),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.payments_outlined,
+              color: Colors.white,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12.5, color: Colors.white70),
+                ),
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    amount,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  count,
+                  style: const TextStyle(fontSize: 12, color: Colors.white70),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
