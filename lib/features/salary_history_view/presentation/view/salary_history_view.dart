@@ -190,9 +190,8 @@ class _HistoryCard extends StatelessWidget {
             ),
             _Row(context.tr('salary.days_absent'), formatDays(item.absentDays)),
             _Row(
-              context.tr('salary.line_absence'),
-              '-${formatAmount(context, item.absenceDeduction)}',
-              color: kDeductionColor,
+              context.tr('salary.earned_salary'),
+              formatAmount(context, item.earnedSalary),
             ),
             _Row(
               context.tr('salary.line_late'),

@@ -14,7 +14,6 @@ class SavedSalarySheet {
     required this.baseSalary,
     required this.attendedDays,
     required this.absentDays,
-    required this.absenceDeduction,
     required this.lateMinutes,
     required this.lateDeduction,
     required this.deliveryOrders,
@@ -25,6 +24,7 @@ class SavedSalarySheet {
     required this.adjustments,
     this.paidAt,
     required this.excusedNotes,
+    required this.earnedSalary,
   });
 
   final String id;
@@ -36,7 +36,7 @@ class SavedSalarySheet {
   final double baseSalary;
   final double attendedDays;
   final double absentDays;
-  final double absenceDeduction;
+  final double earnedSalary;
   final int lateMinutes;
   final double lateDeduction;
   final int deliveryOrders;
@@ -62,7 +62,9 @@ class SavedSalarySheet {
       baseSalary: n('base_salary'),
       attendedDays: n('attended_days'),
       absentDays: n('absent_days'),
-      absenceDeduction: n('absence_deduction'),
+      earnedSalary: d.containsKey('earned_salary')
+          ? n('earned_salary')
+          : n('base_salary') - n('absence_deduction'),
       lateMinutes: (d['late_minutes'] as num?)?.toInt() ?? 0,
       lateDeduction: n('late_deduction'),
       deliveryOrders: (d['delivery_orders'] as num?)?.toInt() ?? 0,

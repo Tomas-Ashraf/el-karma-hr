@@ -47,7 +47,7 @@ class SalarySheetCubit extends Cubit<SalarySheetState> {
 
   SalarySheet _apply(SalarySheet s, SalaryField f, double v) => switch (f) {
     SalaryField.baseSalary => s.copyWith(baseSalary: v),
-    SalaryField.absentDays => s.copyWith(absentDays: v),
+    SalaryField.attendedDays => s.copyWith(attendedDays: v),
     SalaryField.lateDeduction => s.copyWith(lateDeduction: v),
     SalaryField.deliveryOrders => s.copyWith(deliveryOrders: v.round()),
     SalaryField.bonus => s.copyWith(bonusOverride: v),

@@ -1,8 +1,8 @@
 import 'package:el_karma_ph/constants.dart';
+import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 import 'package:el_karma_ph/features/employees_view/models/employee_model.dart';
 import 'package:el_karma_ph/features/notes_records_view/models/notes_models.dart';
 import 'package:el_karma_ph/features/records_view/models/record_preview_models.dart';
-import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 
 double roundMoney(double value) => (value * 100).roundToDouble() / 100;
 
@@ -45,6 +45,7 @@ class SalarySheet {
   final double baseSalary;
 
   final double attendedDays;
+
   final double absentDays;
   final int offDays;
 
@@ -62,9 +63,9 @@ class SalarySheet {
 
   double get dailyRate => baseSalary / kSalaryMonthDays;
 
-  double get absenceDeduction => roundMoney(absentDays * dailyRate);
+  double get paidDays => attendedDays + offDays;
 
-  double get earnedSalary => roundMoney(baseSalary - absenceDeduction);
+  double get earnedSalary => roundMoney(paidDays * dailyRate);
 
   double get deliveryFees => roundMoney(deliveryOrders * kDeliveryFeePerOrder);
 
@@ -89,6 +90,7 @@ class SalarySheet {
 
   SalarySheet copyWith({
     double? baseSalary,
+    double? attendedDays,
     double? absentDays,
     double? lateDeduction,
     int? deliveryOrders,
@@ -103,7 +105,7 @@ class SalarySheet {
       record: record,
       isDelivery: isDelivery,
       baseSalary: baseSalary ?? this.baseSalary,
-      attendedDays: attendedDays,
+      attendedDays: attendedDays ?? this.attendedDays,
       absentDays: absentDays ?? this.absentDays,
       offDays: offDays,
       lateMinutes: lateMinutes,

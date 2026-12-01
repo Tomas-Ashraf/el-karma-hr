@@ -76,7 +76,7 @@ class SalarySheetsRepo {
       'attended_days': s.attendedDays,
       'absent_days': s.absentDays,
       'off_days': s.offDays,
-      'absence_deduction': s.absenceDeduction,
+      'earned_salary': s.earnedSalary,
       'late_minutes': s.lateMinutes,
       'deduction_per_minute': s.deductionPerMinute,
       'late_deduction': s.lateDeduction,
@@ -122,7 +122,7 @@ SalarySheet applySaved(SalarySheet fresh, Map<String, dynamic>? saved) {
 
   return fresh.copyWith(
     baseSalary: use('baseSalary') ? num_('base_salary') : null,
-    absentDays: use('absentDays') ? num_('absent_days') : null,
+    attendedDays: use('attendedDays') ? num_('attended_days') : null,
     lateDeduction: use('lateDeduction') ? num_('late_deduction') : null,
     deliveryOrders: use('deliveryOrders')
         ? (saved['delivery_orders'] as num?)?.toInt()

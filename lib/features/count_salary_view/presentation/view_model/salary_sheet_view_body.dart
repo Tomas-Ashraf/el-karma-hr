@@ -45,9 +45,9 @@ class SalarySheetViewBody extends StatelessWidget {
         egp,
         false,
       ),
-      SalaryField.absentDays => (
-        context.tr('salary.days_absent'),
-        sheet.absentDays,
+      SalaryField.attendedDays => (
+        context.tr('salary.days_attended'),
+        sheet.attendedDays,
         null,
         false,
       ),

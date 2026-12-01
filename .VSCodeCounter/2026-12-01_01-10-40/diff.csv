@@ -1,0 +1,24 @@
+"filename", "language", "C++", "CMake", "YAML", "Dart", "JSON", "comment", "blank", "total"
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\assets\lang\ar.json", "JSON", 0, 0, 0, 0, 11, 0, 0, 11
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\assets\lang\en.json", "JSON", 0, 0, 0, 0, 11, 0, 0, 11
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\core\utils\app_router.dart", "Dart", 0, 0, 0, 7, 0, 0, 0, 7
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\core\utils\app_theme\app_theme.dart", "Dart", 0, 0, 0, 0, 0, -10, 0, -10
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\core\utils\pdf_locale.dart", "Dart", 0, 0, 0, 13, 0, 0, 4, 17
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\current_orders_view\presentation\widgets\order_card.dart", "Dart", 0, 0, 0, 0, 0, -3, 0, -3
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\dashboard_view\models\dashboard_models.dart", "Dart", 0, 0, 0, 0, 0, -1, 0, -1
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\dashboard_view\presentation\app_drawer\view\app_drawer.dart", "Dart", 0, 0, 0, 5, 0, 0, 0, 5
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\dashboard_view\presentation\view_model\dashboard_view_body.dart", "Dart", 0, 0, 0, 0, 0, -1, -1, -2
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\dashboard_view\presentation\widgets\dashboard_header_widget.dart", "Dart", 0, 0, 0, -1, 0, 0, 0, -1
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\finished_orders_view\manager\cubit\finished_orders_cubit.dart", "Dart", 0, 0, 0, 0, 0, -1, 0, -1
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\orders_recording_view\presentation\view_model\orders_recording_view_body.dart", "Dart", 0, 0, 0, 0, 0, -2, 0, -2
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\record_details_view\presentation\pdf\pdf_export_flow.dart", "Dart", 0, 0, 0, 0, 0, 0, 2, 2
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\record_details_view\presentation\view_model\record_details_view_body.dart", "Dart", 0, 0, 0, 2, 0, 0, 2, 4
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\settings_view\manager\repo\attendance_settings_repo.dart", "Dart", 0, 0, 0, 0, 0, -1, 0, -1
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\settings_view\models\about_data.dart", "Dart", 0, 0, 0, 54, 0, 2, 10, 66
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\settings_view\presentation\view\about_view.dart", "Dart", 0, 0, 0, 28, 0, 0, 3, 31
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\settings_view\presentation\view_model\about_view_body.dart", "Dart", 0, 0, 0, 202, 0, 0, 10, 212
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\lib\features\settings_view\presentation\widgets\developer_card.dart", "Dart", 0, 0, 0, 186, 0, 0, 15, 201
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\pubspec.yaml", "YAML", 0, 0, 1, 0, 0, 0, 0, 1
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\windows\flutter\generated_plugin_registrant.cc", "C++", 3, 0, 0, 0, 0, 0, 0, 3
+"e:\Self Study\Mobile Application Course\Projects\el_karma_ph\windows\flutter\generated_plugins.cmake", "CMake", 0, 1, 0, 0, 0, 0, 0, 1
+"Total", "-", 3, 1, 1, 496, 22, -17, 45, 551
