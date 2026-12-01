@@ -10,7 +10,7 @@ enum SalaryRowTone { base, add, subtract }
 
 enum SalaryField {
   baseSalary,
-  absentDays,
+  attendedDays,
   lateDeduction,
   deliveryOrders,
   bonus,
@@ -46,31 +46,29 @@ List<SalaryBreakdownRow> buildBreakdown(
 
   add(
     SalaryBreakdownRow(
-      field: SalaryField.baseSalary,
-      title: l10n.translate('salary.base_salary'),
-      detail:
-          '${l10n.translate('salary.daily_rate')}: '
-          '${formatAmountOf(l10n, sheet.dailyRate)}',
-      amount: sheet.baseSalary,
+      field: SalaryField.attendedDays,
+      title: l10n.translate('salary.earned_salary'),
+      detail: [
+        l10n.translate(
+          'salary.earned_detail',
+          args: {
+            'days': formatDays(sheet.paidDays),
+            'rate': formatAmountOf(l10n, sheet.dailyRate),
+          },
+        ),
+        if (sheet.offDays > 0)
+          l10n.translate(
+            'salary.days_split',
+            args: {
+              'attended': formatDays(sheet.attendedDays),
+              'off': '${sheet.offDays}',
+            },
+          ),
+      ].join('\n'),
+      amount: sheet.earnedSalary,
       tone: SalaryRowTone.base,
     ),
     always: true,
-  );
-
-  add(
-    SalaryBreakdownRow(
-      field: SalaryField.absentDays,
-      title: l10n.translate('salary.line_absence'),
-      detail: l10n.translate(
-        'salary.earned_detail',
-        args: {
-          'days': formatDays(sheet.absentDays),
-          'rate': formatAmountOf(l10n, sheet.dailyRate),
-        },
-      ),
-      amount: sheet.absenceDeduction,
-      tone: SalaryRowTone.subtract,
-    ),
   );
 
   final lateMatchesMinutes =

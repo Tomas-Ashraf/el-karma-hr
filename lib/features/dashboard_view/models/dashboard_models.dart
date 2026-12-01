@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'dart:math' as math show max;
 
 import 'package:el_karma_ph/features/employees_view/models/employee_model.dart';
 
