@@ -60,38 +60,13 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
       );
   }
 
-  bool _same(double a, double b) => (a - b).abs() < 0.005;
-
-  String _amountText(double value) =>
-      value % 1 == 0 ? '${value.toInt()}' : '$value';
-
   Future<void> _onSuccess(BuildContext context, OrderItem order) async {
     final cubit = context.read<CurrentOrdersCubit>();
     final messenger = ScaffoldMessenger.of(context);
-    String? initial;
 
-    while (true) {
-      final value = await showReturnedAmountDialog(context, initial: initial);
-      if (value == null || !context.mounted) return;
-
-      if (!_same(value, order.amount)) {
-        final proceed = await showAmountMismatchDialog(
-          context,
-          entered: formatAmount(context, value),
-          expected: formatAmount(context, order.amount),
-        );
-        if (!context.mounted) return;
-        if (proceed != true) {
-          initial = _amountText(value);
-          continue;
-        }
-      }
-
-      final error = await cubit.markSuccess(order, value);
-      if (!context.mounted) return;
-      _snack(messenger, context.tr(error ?? 'orders.completed'), error == null);
-      return;
-    }
+    final error = await cubit.markSuccess(order);
+    if (!context.mounted) return;
+    _snack(messenger, context.tr(error ?? 'orders.completed'), error == null);
   }
 
   Future<void> _onFailed(BuildContext context, OrderItem order) async {

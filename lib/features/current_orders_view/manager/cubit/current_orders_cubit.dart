@@ -40,8 +40,7 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
     );
   }
 
-  Future<String?> markSuccess(OrderItem order, double returnedAmount) =>
-      _finish(order, success: true, returnedAmount: returnedAmount);
+  Future<String?> markSuccess(OrderItem order) => _finish(order, success: true);
 
   Future<String?> markFailed(OrderItem order, String reason) =>
       _finish(order, success: false, failureReason: reason);

@@ -8,9 +8,10 @@ import 'package:el_karma_ph/features/notes_records_view/presentation/widgets/adj
 import 'package:flutter/material.dart';
 
 class FinishedOrderCard extends StatelessWidget {
-  const FinishedOrderCard({super.key, required this.order});
+  const FinishedOrderCard({super.key, required this.order, this.onDelete});
 
   final FinishedOrder order;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +89,17 @@ class FinishedOrderCard extends StatelessWidget {
                 ),
                 color: accent,
               ),
+              if (onDelete != null)
+                IconButton(
+                  onPressed: onDelete,
+                  tooltip: context.tr('common.delete'),
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(
+                    Icons.delete_outline_rounded,
+                    size: 22,
+                    color: kDeductionColor,
+                  ),
+                ),
             ],
           ),
           const SizedBox(height: 12),
