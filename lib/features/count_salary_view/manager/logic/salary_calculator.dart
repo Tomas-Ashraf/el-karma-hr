@@ -1,5 +1,6 @@
 import 'package:el_karma_ph/constants.dart';
 import 'package:el_karma_ph/core/utils/employee_jobs.dart';
+import 'package:el_karma_ph/core/utils/weekdays.dart';
 import 'package:el_karma_ph/features/attendance_exception_view/models/attendance_exception_models.dart';
 import 'package:el_karma_ph/features/attendance_exception_view/models/excused_note.dart';
 import 'package:el_karma_ph/features/attendance_view.dart/models/attendance_entry.dart';
@@ -181,6 +182,10 @@ class SalaryCalculator {
     }
 
     off += excusedAbsent.where((d) => !attendedDays.contains(d)).length;
+    final weeklyOff = employee.dayOff;
+    if (weeklyOff.isNotEmpty) {
+      off += attendedDays.where((d) => weekdayKey(d) == weeklyOff).length;
+    }
 
     return (attended: attended, absent: absent, off: off);
   }

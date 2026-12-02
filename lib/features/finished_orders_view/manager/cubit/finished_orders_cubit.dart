@@ -2,6 +2,7 @@ import 'dart:developer' show log;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:el_karma_ph/features/finished_orders_view/manager/cubit/finished_orders_state.dart';
+import 'package:el_karma_ph/features/finished_orders_view/models/finished_order.dart';
 import 'package:el_karma_ph/features/finished_orders_view/repos/finished_orders_repo.dart';
 import 'package:el_karma_ph/features/notes_records_view/models/notes_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -57,6 +58,28 @@ class FinishedOrdersCubit extends Cubit<FinishedOrdersState> {
           message: 'orders.load_finished_failed',
         ),
       );
+    }
+  }
+
+  Future<String?> deleteOrder(FinishedOrder order) async {
+    try {
+      await _repo.deleteOrder(order.id);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            orders: state.orders.where((o) => o.id != order.id).toList(),
+          ),
+        );
+      }
+      return null;
+    } on FirebaseException catch (e) {
+      log('Failed to delete finished order: ${e.code}');
+      return e.code == 'unavailable'
+          ? 'error.no_internet'
+          : 'orders.delete_failed';
+    } catch (e) {
+      log('Unexpected error deleting finished order: $e');
+      return 'orders.delete_failed';
     }
   }
 

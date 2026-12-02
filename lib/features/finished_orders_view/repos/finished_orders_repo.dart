@@ -24,4 +24,7 @@ class FinishedOrdersRepo {
         FinishedOrder.fromDocument(doc.id, doc.data()),
     ];
   }
+
+  Future<void> deleteOrder(String id) =>
+      _db.collection(kFinishedOrdersCollection).doc(id).delete();
 }
