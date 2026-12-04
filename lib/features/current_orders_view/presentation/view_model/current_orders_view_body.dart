@@ -162,6 +162,7 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
                   children: [
                     _DeliveryTabs(
                       groups: groups,
+                      phones: state.phones,
                       allCount: state.orders.length,
                       selectedId: selected?.id,
                       onSelect: (id) => setState(() => _selectedId = id),
@@ -174,6 +175,9 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
                               'orders.total_with',
                               args: {'name': selected.name},
                             ),
+                      phone: selected == null
+                          ? null
+                          : state.phones[selected.id],
                       amount: formatAmount(context, total!),
                       count: context.tr(
                         'orders.count',
@@ -218,12 +222,14 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
 class _DeliveryTabs extends StatelessWidget {
   const _DeliveryTabs({
     required this.groups,
+    required this.phones,
     required this.allCount,
     required this.selectedId,
     required this.onSelect,
   });
 
   final List<_DeliveryGroup> groups;
+  final Map<String, String> phones;
   final int allCount;
   final String? selectedId;
   final ValueChanged<String?> onSelect;
@@ -232,19 +238,36 @@ class _DeliveryTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
 
-    Widget tab(String label, bool selected, VoidCallback onTap) {
+    Widget tab({
+      required String title,
+      String? subtitle,
+      required bool selected,
+      required VoidCallback onTap,
+    }) {
+      final color = selected ? kPrimaryBlue : colors.onSurfaceVariant;
       return Padding(
         padding: const EdgeInsetsDirectional.only(end: 8),
         child: ChoiceChip(
-          label: Text(label),
+          label: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                title,
+                style: TextStyle(fontWeight: FontWeight.w600, color: color),
+              ),
+              if (subtitle != null && subtitle.isNotEmpty)
+                Text(
+                  subtitle,
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(fontSize: 11, color: color),
+                ),
+            ],
+          ),
+          labelPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           selected: selected,
           onSelected: (_) => onTap(),
           selectedColor: kPrimaryBlue.withAlpha(31),
           showCheckmark: false,
-          labelStyle: TextStyle(
-            fontWeight: FontWeight.w600,
-            color: selected ? kPrimaryBlue : colors.onSurfaceVariant,
-          ),
           side: BorderSide(
             color: selected ? kPrimaryBlue : colors.outlineVariant,
           ),
@@ -257,15 +280,16 @@ class _DeliveryTabs extends StatelessWidget {
       child: Row(
         children: [
           tab(
-            '${context.tr('orders.filter_all')} ($allCount)',
-            selectedId == null,
-            () => onSelect(null),
+            title: '${context.tr('orders.filter_all')} ($allCount)',
+            selected: selectedId == null,
+            onTap: () => onSelect(null),
           ),
           for (final g in groups)
             tab(
-              '${g.name} (${g.orders.length})',
-              selectedId == g.id,
-              () => onSelect(g.id),
+              title: '${g.name} (${g.orders.length})',
+              subtitle: phones[g.id],
+              selected: selectedId == g.id,
+              onTap: () => onSelect(g.id),
             ),
         ],
       ),
@@ -278,14 +302,18 @@ class _TotalCard extends StatelessWidget {
     required this.label,
     required this.amount,
     required this.count,
+    this.phone,
   });
 
   final String label;
   final String amount;
   final String count;
+  final String? phone;
 
   @override
   Widget build(BuildContext context) {
+    final p = phone;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -330,6 +358,28 @@ class _TotalCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 12.5, color: Colors.white70),
                 ),
+                if (p != null && p.isNotEmpty) ...[
+                  const SizedBox(height: 3),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.phone_rounded,
+                        size: 15,
+                        color: Colors.white70,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        p,
+                        textDirection: TextDirection.ltr,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 4),
                 FittedBox(
                   fit: BoxFit.scaleDown,

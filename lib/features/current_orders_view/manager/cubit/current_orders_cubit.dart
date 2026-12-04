@@ -14,6 +14,15 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
 
   final CurrentOrdersRepo _repo;
   StreamSubscription<List<OrderItem>>? _sub;
+  Future<void> _loadPhones() async {
+    try {
+      final phones = await _repo.getPhones();
+      if (isClosed) return;
+      emit(state.copyWith(phones: phones));
+    } catch (e) {
+      log('Failed to load phones: $e');
+    }
+  }
 
   void start() {
     _sub?.cancel();
@@ -38,6 +47,7 @@ class CurrentOrdersCubit extends Cubit<CurrentOrdersState> {
         );
       },
     );
+    _loadPhones();
   }
 
   Future<String?> markSuccess(OrderItem order) => _finish(order, success: true);
