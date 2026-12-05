@@ -128,6 +128,7 @@
         "add_employee.save_failed": "تعذّر إضافة الموظف. حاول مرة أخرى.",
         "add_employee.email_exists": "يوجد موظف بنفس البريد الإلكتروني بالفعل.",
         "add_employee.device_exists": "رقم جهاز البصمة مستخدم بالفعل.",
+        "add_employee.second_phone": "رقم هاتف ثانٍ (اختياري)",
         "employees.status_active": "نشط",
         "employees.status_inactive": "غير نشط",
         "employee_details.title": "بيانات الموظف",

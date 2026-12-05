@@ -129,6 +129,7 @@
         "add_employee.save_failed": "Couldn't add the employee. Please try again.",
         "add_employee.email_exists": "An employee with this email already exists.",
         "add_employee.device_exists": "This fingerprint device ID is already in use.",
+        "add_employee.second_phone": "Second phone number (optional)",
         "employees.status_active": "Active",
         "employees.status_inactive": "Inactive",
         "employee_details.title": "Employee Details",

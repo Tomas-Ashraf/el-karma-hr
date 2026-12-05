@@ -70,11 +70,19 @@ class CurrentOrdersRepo {
 
   Future<void> deleteOrder(String id) =>
       _db.collection(kCurrentOrdersCollection).doc(id).delete();
-  Future<Map<String, String>> getPhones() async {
+
+  Future<Map<String, List<String>>> getPhones() async {
     final snapshot = await _db.collection(kUsersCollection).get();
-    return {
-      for (final doc in snapshot.docs)
-        doc.id: ((doc.data()['phone_number'] as String?) ?? '').trim(),
-    };
+    final result = <String, List<String>>{};
+    for (final doc in snapshot.docs) {
+      final data = doc.data();
+      final phones = <String>[];
+      for (final key in const ['phone_number', 'second_phone_number']) {
+        final value = ((data[key] as String?) ?? '').trim();
+        if (value.isNotEmpty && !phones.contains(value)) phones.add(value);
+      }
+      result[doc.id] = phones;
+    }
+    return result;
   }
 }

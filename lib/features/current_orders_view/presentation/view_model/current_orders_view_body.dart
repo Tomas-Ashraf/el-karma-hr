@@ -175,9 +175,9 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
                               'orders.total_with',
                               args: {'name': selected.name},
                             ),
-                      phone: selected == null
-                          ? null
-                          : state.phones[selected.id],
+                      phones: selected == null
+                          ? const []
+                          : state.phones[selected.id] ?? const [],
                       amount: formatAmount(context, total!),
                       count: context.tr(
                         'orders.count',
@@ -219,6 +219,7 @@ class _CurrentOrdersViewBodyState extends State<CurrentOrdersViewBody> {
   }
 }
 
+/// شريط التابات: الكل + مندوب لكل واحد معاه أوردرات (وأرقامه تحت اسمه).
 class _DeliveryTabs extends StatelessWidget {
   const _DeliveryTabs({
     required this.groups,
@@ -229,7 +230,7 @@ class _DeliveryTabs extends StatelessWidget {
   });
 
   final List<_DeliveryGroup> groups;
-  final Map<String, String> phones;
+  final Map<String, List<String>> phones;
   final int allCount;
   final String? selectedId;
   final ValueChanged<String?> onSelect;
@@ -240,7 +241,7 @@ class _DeliveryTabs extends StatelessWidget {
 
     Widget tab({
       required String title,
-      String? subtitle,
+      List<String> numbers = const [],
       required bool selected,
       required VoidCallback onTap,
     }) {
@@ -255,9 +256,9 @@ class _DeliveryTabs extends StatelessWidget {
                 title,
                 style: TextStyle(fontWeight: FontWeight.w600, color: color),
               ),
-              if (subtitle != null && subtitle.isNotEmpty)
+              for (final number in numbers)
                 Text(
-                  subtitle,
+                  number,
                   textDirection: TextDirection.ltr,
                   style: TextStyle(fontSize: 11, color: color),
                 ),
@@ -287,7 +288,7 @@ class _DeliveryTabs extends StatelessWidget {
           for (final g in groups)
             tab(
               title: '${g.name} (${g.orders.length})',
-              subtitle: phones[g.id],
+              numbers: phones[g.id] ?? const [],
               selected: selectedId == g.id,
               onTap: () => onSelect(g.id),
             ),
@@ -297,23 +298,22 @@ class _DeliveryTabs extends StatelessWidget {
   }
 }
 
+/// كارت إجمالي الفلوس مع المندوب المختار (أو مع الكل).
 class _TotalCard extends StatelessWidget {
   const _TotalCard({
     required this.label,
     required this.amount,
     required this.count,
-    this.phone,
+    this.phones = const [],
   });
 
   final String label;
   final String amount;
   final String count;
-  final String? phone;
+  final List<String> phones;
 
   @override
   Widget build(BuildContext context) {
-    final p = phone;
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -358,28 +358,29 @@ class _TotalCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 12.5, color: Colors.white70),
                 ),
-                if (p != null && p.isNotEmpty) ...[
-                  const SizedBox(height: 3),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.phone_rounded,
-                        size: 15,
-                        color: Colors.white70,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        p,
-                        textDirection: TextDirection.ltr,
-                        style: const TextStyle(
-                          fontSize: 15,
+                for (final phone in phones)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.phone_rounded,
+                          size: 13,
                           color: Colors.white70,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Text(
+                          phone,
+                          textDirection: TextDirection.ltr,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: Colors.white70,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
                 const SizedBox(height: 4),
                 FittedBox(
                   fit: BoxFit.scaleDown,
