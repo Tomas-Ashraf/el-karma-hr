@@ -63,6 +63,16 @@ class _EmployeeDetailsViewBodyState extends State<EmployeeDetailsViewBody> {
     return null;
   }
 
+  String? _validateSecondPhone(BuildContext c, String? v) {
+    final text = (v ?? '').trim();
+    if (text.isEmpty) return null;
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.length < 8 || digits.length > 15) {
+      return c.tr('add_employee.invalid_phone');
+    }
+    return null;
+  }
+
   String? _validateSalary(BuildContext c, String? v) {
     final text = v?.trim() ?? '';
     if (text.isEmpty) return c.tr('common.required');
@@ -300,7 +310,21 @@ class _EmployeeDetailsViewBodyState extends State<EmployeeDetailsViewBody> {
                             pickContact: true,
                           ),
                         ),
-
+                        DetailsInfoCard(
+                          label: context.tr('add_employee.second_phone'),
+                          value: e.secondPhoneNumber,
+                          onEdit: () => _editText(
+                            context,
+                            label: context.tr('add_employee.second_phone'),
+                            key: 'second_phone_number',
+                            initial: e.secondPhoneNumber,
+                            validator: (v) => _validateSecondPhone(context, v),
+                            keyboardType: TextInputType.phone,
+                            formatters:
+                                EmployeeDetailsViewBody._phoneFormatters,
+                            pickContact: true,
+                          ),
+                        ),
                         DetailsInfoCard(
                           label: context.tr('add_employee.salary'),
                           value: '$salaryText $egp',

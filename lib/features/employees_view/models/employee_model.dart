@@ -10,6 +10,7 @@ class EmployeeModel {
   final String job;
   final String userType;
   final String phoneNumber;
+  final String secondPhoneNumber;
   final double salary;
   final String paymentMethod;
   final String userStatus;
@@ -24,6 +25,7 @@ class EmployeeModel {
     required this.job,
     required this.userType,
     required this.phoneNumber,
+    this.secondPhoneNumber = '',
     required this.salary,
     required this.paymentMethod,
     required this.userStatus,
@@ -63,6 +65,7 @@ class EmployeeModel {
       job: (data['job'] as String?) ?? '',
       userType: (data['user_type'] as String?) ?? '',
       phoneNumber: (data['phone_number'] as String?) ?? '',
+      secondPhoneNumber: (data['second_phone_number'] as String?) ?? '',
       salary: _toDouble(data['salary']),
       paymentMethod: (data['payment_method'] as String?) ?? '',
       userStatus: (data['status'] as String?) ?? '',
@@ -80,6 +83,7 @@ class EmployeeModel {
       job: job,
       userType: userType,
       phoneNumber: phoneNumber,
+      secondPhoneNumber: secondPhoneNumber,
       salary: salary,
       paymentMethod: paymentMethod,
       userStatus: userStatus,
@@ -96,6 +100,7 @@ class EmployeeModel {
       'job': job,
       'user_type': userType,
       'phone_number': phoneNumber,
+      'second_phone_number': secondPhoneNumber,
       'salary': salary,
       'payment_method': paymentMethod,
       'status': userStatus,

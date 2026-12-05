@@ -32,6 +32,7 @@ class _AddEmployeeViewBodyState extends State<AddEmployeeViewBody> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _secondPhoneController = TextEditingController();
   final _salaryController = TextEditingController();
   final _deviceIdController = TextEditingController();
 
@@ -49,6 +50,7 @@ class _AddEmployeeViewBodyState extends State<AddEmployeeViewBody> {
     _phoneController.dispose();
     _salaryController.dispose();
     _deviceIdController.dispose();
+    _secondPhoneController.dispose();
     super.dispose();
   }
 
@@ -71,6 +73,16 @@ class _AddEmployeeViewBodyState extends State<AddEmployeeViewBody> {
   String? _validatePhone(String? value) {
     final digits = (value ?? '').replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.isEmpty) return context.tr('common.required');
+    if (digits.length < 8 || digits.length > 15) {
+      return context.tr('add_employee.invalid_phone');
+    }
+    return null;
+  }
+
+  String? _validateSecondPhone(String? value) {
+    final text = (value ?? '').trim();
+    if (text.isEmpty) return null;
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.length < 8 || digits.length > 15) {
       return context.tr('add_employee.invalid_phone');
     }
@@ -146,6 +158,7 @@ class _AddEmployeeViewBodyState extends State<AddEmployeeViewBody> {
         job: _job!,
         userType: _userType!,
         phoneNumber: _phoneController.text,
+        secondPhoneNumber: _secondPhoneController.text,
         salary: double.parse(_salaryController.text.trim()),
         paymentMethod: _paymentMethod!,
         status: _status,
@@ -251,6 +264,24 @@ class _AddEmployeeViewBodyState extends State<AddEmployeeViewBody> {
                           ? ContactPickerButton(
                               onPicked: (number) =>
                                   _phoneController.text = number,
+                            )
+                          : null,
+                    ),
+                    gap,
+                    LabeledTextField(
+                      label: context.tr('add_employee.second_phone'),
+                      controller: _secondPhoneController,
+                      validator: _validateSecondPhone,
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                        LengthLimitingTextInputFormatter(15),
+                      ],
+                      textInputAction: TextInputAction.next,
+                      suffixIcon: canPickContact
+                          ? ContactPickerButton(
+                              onPicked: (number) =>
+                                  _secondPhoneController.text = number,
                             )
                           : null,
                     ),

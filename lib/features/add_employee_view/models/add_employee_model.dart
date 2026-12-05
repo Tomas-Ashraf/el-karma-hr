@@ -14,6 +14,7 @@ class NewEmployee {
     required this.job,
     required this.userType,
     required this.phoneNumber,
+    this.secondPhoneNumber = '',
     required this.salary,
     required this.paymentMethod,
     required this.status,
@@ -27,6 +28,7 @@ class NewEmployee {
   final String job;
   final String userType;
   final String phoneNumber;
+  final String secondPhoneNumber;
   final double salary;
   final String paymentMethod;
   final String status;
@@ -43,6 +45,7 @@ class NewEmployee {
       'job': job.trim(),
       'user_type': userType,
       'phone_number': phoneNumber.trim(),
+      'second_phone_number': secondPhoneNumber.trim(),
       'salary': salary,
       'payment_method': paymentMethod,
       'status': status,
