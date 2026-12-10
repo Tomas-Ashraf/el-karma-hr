@@ -28,7 +28,6 @@ abstract class Styles {
     fontWeight: FontWeight.bold,
   );
 
-  // ── Notes ───────────────────────────────────────────────────────────────
   static const noteEditorTitle = TextStyle(
     fontSize: 22,
     fontWeight: FontWeight.bold,
