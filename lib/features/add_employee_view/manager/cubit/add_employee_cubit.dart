@@ -1,5 +1,3 @@
-// ignore_for_file: unused_field
-
 import 'dart:developer' show log;
 
 import 'package:cloud_firestore/cloud_firestore.dart';

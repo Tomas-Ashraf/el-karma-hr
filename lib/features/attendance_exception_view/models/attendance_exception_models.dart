@@ -29,8 +29,6 @@ class AttendanceException {
   final String employeeId;
   final ExceptionType type;
   final DateTime date;
-
-  /// عدد دقايق التأخير/الانصراف المبكر المسموح بيها (null للإجازة).
   final int? minutes;
   final String reason;
 

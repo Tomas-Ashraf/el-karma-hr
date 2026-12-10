@@ -6,15 +6,11 @@ class SoftButton extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.icon,
-    // this.background = AppColors.blueSoft,
-    // this.foreground = AppColors.blue,
   });
 
   final String label;
   final VoidCallback onTap;
   final IconData? icon;
-  // final Color background;
-  // final Color foreground;
 
   @override
   Widget build(BuildContext context) {
