@@ -272,6 +272,7 @@
         "orders.no_delivery_men_hint": "أضف أولًا موظفًا وظيفته \"Delivery\".",
         "orders.load_failed": "تعذّر تحميل المناديب. حاول مرة أخرى.",
         "orders.add_failed": "تعذّر إضافة الأوردر. حاول مرة أخرى.",
+        "orders.none_with": "تم الانتهاء من كل أوردرات {name}",
         "common.yes": "نعم",
         "common.no": "لا",
         "orders.load_orders_failed": "تعذّر تحميل الطلبات. حاول مرة أخرى.",
