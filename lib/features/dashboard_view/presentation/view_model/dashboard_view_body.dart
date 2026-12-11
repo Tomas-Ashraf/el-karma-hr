@@ -44,7 +44,7 @@ class HomeViewBody extends StatelessWidget {
                           const SizedBox(height: 12),
                           StatsGrid(
                             data: state.data,
-                            currentOrdersCount: state.currentOrdersCount,
+                            specialShiftEmployees: state.specialShiftEmployees,
                           ),
                         ],
                       );

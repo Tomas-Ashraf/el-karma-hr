@@ -5,11 +5,14 @@ sealed class DashboardAttendanceState {}
 final class DashboardAttendanceLoading extends DashboardAttendanceState {}
 
 final class DashboardAttendanceSuccess extends DashboardAttendanceState {
-  DashboardAttendanceSuccess(this.data, {this.currentOrdersCount});
+  DashboardAttendanceSuccess(
+    this.data, {
+    this.specialShiftEmployees = const [],
+  });
 
   final DashboardData data;
 
-  final int? currentOrdersCount;
+  final List<EmployeeModel> specialShiftEmployees;
 }
 
 final class DashboardAttendanceFailure extends DashboardAttendanceState {
