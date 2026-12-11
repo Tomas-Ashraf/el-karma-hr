@@ -50,4 +50,9 @@ class DashboardRepo {
     );
     return Map.fromEntries(entries);
   }
+
+  Stream<int> watchCurrentOrdersCount() => _db
+      .collection(kCurrentOrdersCollection)
+      .snapshots()
+      .map((snapshot) => snapshot.size);
 }

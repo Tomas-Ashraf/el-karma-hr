@@ -1,4 +1,4 @@
-const kAppVersion = '1.0.0';
+const kAppVersion = '1.1.0';
 
 class Developer {
   const Developer({
@@ -59,7 +59,7 @@ const kDevelopers = <Developer>[
     roleAr: 'Software Engineer||Flutter Developer',
     email: 'daliaahmeddd666@gmail.com',
     linkedin: 'https://www.linkedin.com/in/dalia-ahmed-2a370122b',
-    // github: 'https://github.com/dalia-username',
+    github: 'https://github.com/Dalia-Ahmed9',
     // whatsapp: '01000000000',
   ),
 ];

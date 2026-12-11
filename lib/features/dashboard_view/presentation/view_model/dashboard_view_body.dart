@@ -2,7 +2,6 @@ import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
 import 'package:el_karma_ph/core/utils/styles.dart';
 import 'package:el_karma_ph/features/dashboard_view/manager/cubit/dashboard_attendance_cubit.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/dashboard_header_widget.dart';
-import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/recent_activity_item.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/section_tile_widget.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/stats_grid_widget.dart';
 import 'package:flutter/material.dart';
@@ -36,10 +35,6 @@ class HomeViewBody extends StatelessWidget {
                 BlocBuilder<DashboardAttendanceCubit, DashboardAttendanceState>(
                   builder: (context, state) {
                     if (state is DashboardAttendanceSuccess) {
-                      final data = state.data;
-                      // final recent = data.recent.take(_recentLimit).toList();
-                      final recent = data.recent.toList();
-
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -47,26 +42,10 @@ class HomeViewBody extends StatelessWidget {
                             context.tr('dashboard.today_attendance'),
                           ),
                           const SizedBox(height: 12),
-                          StatsGrid(data: data),
-                          SizedBox(height: screenSize.height * 0.03),
-                          SectionTitleWidget(context.tr('dashboard.recent')),
-                          const SizedBox(height: 12),
-                          if (recent.isEmpty)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 24),
-                              child: Center(
-                                child: Text(
-                                  context.tr('dashboard.empty'),
-                                  style: Styles.textStyle14,
-                                ),
-                              ),
-                            )
-                          else
-                            for (final record in recent)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: RecentActivityItem(record: record),
-                              ),
+                          StatsGrid(
+                            data: state.data,
+                            currentOrdersCount: state.currentOrdersCount,
+                          ),
                         ],
                       );
                     }

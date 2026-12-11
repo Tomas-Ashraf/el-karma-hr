@@ -5,9 +5,11 @@ sealed class DashboardAttendanceState {}
 final class DashboardAttendanceLoading extends DashboardAttendanceState {}
 
 final class DashboardAttendanceSuccess extends DashboardAttendanceState {
-  DashboardAttendanceSuccess(this.data);
+  DashboardAttendanceSuccess(this.data, {this.currentOrdersCount});
 
   final DashboardData data;
+
+  final int? currentOrdersCount;
 }
 
 final class DashboardAttendanceFailure extends DashboardAttendanceState {

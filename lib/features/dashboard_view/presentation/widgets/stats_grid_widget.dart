@@ -1,18 +1,24 @@
+import 'package:el_karma_ph/constants.dart';
 import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
+import 'package:el_karma_ph/core/utils/app_router.dart';
 import 'package:el_karma_ph/features/dashboard_view/models/dashboard_models.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/attendance_list_sheet.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/stat_card_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class StatsGrid extends StatelessWidget {
-  const StatsGrid({super.key, required this.data});
+  const StatsGrid({super.key, required this.data, this.currentOrdersCount});
 
   final DashboardData data;
+
+  final int? currentOrdersCount;
 
   @override
   Widget build(BuildContext context) {
     const spacing = 12.0;
     final stats = data.stats;
+    final router = GoRouter.of(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -33,6 +39,10 @@ class StatsGrid extends StatelessWidget {
             kind: kind,
           );
         }
+
+        final morning = data.morningShift;
+        final evening = data.eveningShift;
+        final dawn = data.dawnShift;
 
         final cards = <Widget>[
           StatCardWidget(
@@ -76,6 +86,46 @@ class StatsGrid extends StatelessWidget {
               data.onTime,
               AttendanceListKind.onTime,
             ),
+          ),
+          StatCardWidget(
+            icon: Icons.wb_sunny_rounded,
+            label: context.tr('dashboard.shift_morning'),
+            value: '${morning.length}',
+            subtitle: context.tr('dashboard.shift_morning_hint'),
+            accentColor: warning,
+            onTap: () => open(
+              'dashboard.shift_morning',
+              morning,
+              AttendanceListKind.checkIn,
+            ),
+          ),
+          StatCardWidget(
+            icon: Icons.wb_twilight_rounded,
+            label: context.tr('dashboard.shift_evening'),
+            value: '${evening.length}',
+            subtitle: context.tr('dashboard.shift_evening_hint'),
+            accentColor: notePurple,
+            onTap: () => open(
+              'dashboard.shift_evening',
+              evening,
+              AttendanceListKind.checkIn,
+            ),
+          ),
+          StatCardWidget(
+            icon: Icons.bedtime_rounded,
+            label: context.tr('dashboard.shift_dawn'),
+            value: '${dawn.length}',
+            subtitle: context.tr('dashboard.shift_dawn_hint'),
+            accentColor: kDarkBlue,
+            onTap: () =>
+                open('dashboard.shift_dawn', dawn, AttendanceListKind.checkIn),
+          ),
+          StatCardWidget(
+            icon: Icons.motorcycle_rounded,
+            label: context.tr('dashboard.orders_current'),
+            value: currentOrdersCount == null ? '—' : '$currentOrdersCount',
+            subtitle: context.tr('dashboard.orders_unit'),
+            onTap: () => router.pushNamed(AppRouter.kCurrentOrdersView),
           ),
         ];
 
