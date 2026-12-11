@@ -286,6 +286,7 @@
         "orders.completed": "Order moved to finished orders.",
         "orders.complete_failed": "Couldn't update the order. Please try again.",
         "orders.already_processed": "This order was already processed.",
+        "orders.none_with": "All of {name}'s orders are finished",
         "job.doctor": "Doctor",
         "job.assistant": "Assistant",
         "job.cashier": "Cashier",
