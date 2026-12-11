@@ -120,4 +120,29 @@ class DashboardData {
     late: late.length,
     onTime: onTime.length,
   );
+  List<EmployeeDayStatus> get morningShift => _byShiftStart(10 * 60, 18 * 60);
+
+  List<EmployeeDayStatus> get eveningShift => _byShiftStart(18 * 60, 2 * 60);
+
+  List<EmployeeDayStatus> get dawnShift => _byShiftStart(2 * 60, 10 * 60);
+
+  List<EmployeeDayStatus> _byShiftStart(int startMinute, int endMinute) {
+    bool inWindow(DateTime t) {
+      final m = t.hour * 60 + t.minute;
+      return startMinute < endMinute
+          ? m >= startMinute && m < endMinute
+          : m >= startMinute || m < endMinute;
+    }
+
+    final result = <EmployeeDayStatus>[];
+    for (final e in employees) {
+      final shifts = [
+        for (final s in e.shifts)
+          if (s.checkIn != null && inWindow(s.shiftStart)) s,
+      ];
+      if (shifts.isNotEmpty) result.add(EmployeeDayStatus(e.employee, shifts));
+    }
+    result.sort((a, b) => a.firstCheckIn!.compareTo(b.firstCheckIn!));
+    return result;
+  }
 }
