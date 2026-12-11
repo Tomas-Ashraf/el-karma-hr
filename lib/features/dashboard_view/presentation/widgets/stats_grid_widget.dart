@@ -1,24 +1,27 @@
 import 'package:el_karma_ph/constants.dart';
 import 'package:el_karma_ph/core/utils/app_localization/app_localizations.dart';
-import 'package:el_karma_ph/core/utils/app_router.dart';
 import 'package:el_karma_ph/features/dashboard_view/models/dashboard_models.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/attendance_list_sheet.dart';
 import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/stat_card_widget.dart';
+import 'package:el_karma_ph/features/employees_view/models/employee_model.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:el_karma_ph/features/dashboard_view/presentation/widgets/special_shifts_sheet.dart';
 
 class StatsGrid extends StatelessWidget {
-  const StatsGrid({super.key, required this.data, this.currentOrdersCount});
+  const StatsGrid({
+    super.key,
+    required this.data,
+    required this.specialShiftEmployees,
+  });
 
   final DashboardData data;
 
-  final int? currentOrdersCount;
+  final List<EmployeeModel> specialShiftEmployees;
 
   @override
   Widget build(BuildContext context) {
     const spacing = 12.0;
     final stats = data.stats;
-    final router = GoRouter.of(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -121,11 +124,15 @@ class StatsGrid extends StatelessWidget {
                 open('dashboard.shift_dawn', dawn, AttendanceListKind.checkIn),
           ),
           StatCardWidget(
-            icon: Icons.motorcycle_rounded,
-            label: context.tr('dashboard.orders_current'),
-            value: currentOrdersCount == null ? '—' : '$currentOrdersCount',
-            subtitle: context.tr('dashboard.orders_unit'),
-            onTap: () => router.pushNamed(AppRouter.kCurrentOrdersView),
+            icon: Icons.more_time_rounded,
+            label: context.tr('dashboard.special_shifts'),
+            value: '${specialShiftEmployees.length}',
+            subtitle: unit,
+            accentColor: kDarkBlue,
+            onTap: () => showSpecialShiftsSheet(
+              context,
+              employees: specialShiftEmployees,
+            ),
           ),
         ];
 

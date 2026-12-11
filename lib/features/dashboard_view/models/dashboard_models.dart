@@ -127,6 +127,11 @@ class DashboardData {
   List<EmployeeDayStatus> get dawnShift => _byShiftStart(2 * 60, 10 * 60);
 
   List<EmployeeDayStatus> _byShiftStart(int startMinute, int endMinute) {
+    final now = DateTime.now();
+
+    bool isToday(DateTime t) =>
+        t.year == now.year && t.month == now.month && t.day == now.day;
+
     bool inWindow(DateTime t) {
       final m = t.hour * 60 + t.minute;
       return startMinute < endMinute
@@ -138,7 +143,10 @@ class DashboardData {
     for (final e in employees) {
       final shifts = [
         for (final s in e.shifts)
-          if (s.checkIn != null && inWindow(s.shiftStart)) s,
+          if (s.checkIn != null &&
+              isToday(s.shiftStart) &&
+              inWindow(s.shiftStart))
+            s,
       ];
       if (shifts.isNotEmpty) result.add(EmployeeDayStatus(e.employee, shifts));
     }
